@@ -1,0 +1,531 @@
+
+:root {
+    --primary: #20cdbb;
+    --primary-dark: #078f83;
+    --primary-light: #c9f5ed;
+    --background: #edfaf8;
+    --card: #ffffff;
+    --text: #183f43;
+    --muted: #829d9e;
+    --border: #e1f0ed;
+    --shadow: 0 12px 35px rgba(20, 100, 95, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.8;
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 35px 20px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Main layout */
+
+.main {
+    width: min(95%, 1200px);
+    margin: 25px auto 60px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+    grid-template-areas: "prayer counter";
+    align-items: start;
+    gap: 25px;
+    animation: fadeIn 0.9s ease;
+}
+
+/* Cards */
+
+.counter-card,
+.prayer-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    min-width: 0;
+}
+
+.counter-card {
+    grid-area: counter;
+}
+
+.prayer-card {
+    grid-area: prayer;
+}
+
+/* Text headings */
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 4px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.counter-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.counter-heading h2,
+.prayer-header h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.counter-heading p,
+.prayer-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Counter */
+
+.counter-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+#addbtn,
+#decbtn {
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#addbtn {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 7px 18px rgba(32, 205, 187, 0.25);
+}
+
+#decbtn {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+#addbtn:hover,
+#decbtn:hover {
+    transform: translateY(-4px);
+}
+
+#addbtn:active,
+#decbtn:active {
+    transform: scale(0.94);
+}
+
+.number-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+}
+
+#p {
+    font-size: 65px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.number-container small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Goal section */
+
+.goal-section {
+    background: #f6fcfb;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.goal-header,
+.progress-info,
+.goal-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.goal-header {
+    margin-bottom: 12px;
+}
+
+.goal-header label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.goal-header span,
+.progress-info,
+.goal-details {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.goal-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 22px;
+}
+
+.goal-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.goal-input-wrapper span {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.progress-info {
+    margin-bottom: 10px;
+}
+
+#progressText {
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.progress-track {
+    height: 11px;
+    background: #e4f2ef;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #20cdbb, #078f83);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.goal-details {
+    font-size: 11px;
+}
+
+/* Restart button */
+
+#restart {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#restart:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.keyboard-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+/* Prayer card */
+
+.prayer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.prayer-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: 16px;
+    font-size: 27px;
+}
+
+#prayerText {
+    display: block;
+    width: 100%;
+    min-height: 550px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    outline: none;
+    background: #fbfefd;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 2.5;
+    text-align: justify;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+#prayerText:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(32, 205, 187, 0.1);
+}
+
+.prayer-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Modal */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 48, 47, 0.45);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: min(100%, 400px);
+    padding: 35px 25px;
+    border-radius: 25px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.modal-icon {
+    font-size: 42px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.modal h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+#modalClose {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 30px;
+    background: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#modalClose:hover {
+    background: var(--primary-dark);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 800px) {
+    .main {
+        width: min(92%, 600px);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+    }
+
+    .counter-card {
+        order: 1;
+        width: 100%;
+    }
+
+    .prayer-card {
+        order: 2;
+        width: 100%;
+    }
+
+    #prayerText {
+        min-height: 350px;
+    }
+}
+
+/* Small phones */
+
+@media (max-width: 480px) {
+    header {
+        padding: 25px 15px 10px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .main {
+        width: 94%;
+        margin-top: 18px;
+        gap: 18px;
+    }
+
+    .counter-card,
+    .prayer-card {
+        padding: 22px 16px;
+        border-radius: 22px;
+    }
+
+    .counter-heading h2,
+    .prayer-header h2 {
+        font-size: 18px;
+    }
+
+    .counter-display {
+        gap: 18px;
+        margin: 25px 0;
+    }
+
+    #p {
+        font-size: 52px;
+    }
+
+    #addbtn,
+    #decbtn {
+        width: 55px;
+        height: 55px;
+        border-radius: 16px;
+        font-size: 27px;
+    }
+
+    .goal-section {
+        padding: 16px;
+    }
+
+    #prayerText {
+        min-height: 300px;
+        padding: 18px;
+        font-size: 14px;
+    }
+
+    .prayer-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 23px;
+    }
+}

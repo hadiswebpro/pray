@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>شمارنده دعا</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon/android-chrome-512x512.png">
+    <link rel="shortcut icon" href="./favicon/favicon.ico">
+
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>شمارنده دعا</h1>
+        <p>با یاد خدا، با آرامش قلب ✨</p>
+    </header>
+
+    <main class="main">
+
+        <!-- Counter Section -->
+
+        <section class="counter-card">
+
+            <div class="counter-heading">
+                <span class="eyebrow">ذکر و نیایش</span>
+                <h2>دعا</h2>
+                <p>هر بار که دعا را خواندی، شمارنده را افزایش بده.</p>
+            </div>
+
+            <!-- Counter -->
+
+            <div class="counter-display">
+                <button id="addbtn" aria-label="افزایش شمارنده">+</button>
+
+                <div class="number-container">
+                    <span id="p">0</span>
+                    <small>مرتبه</small>
+                </div>
+
+                <button id="decbtn" aria-label="کاهش شمارنده">−</button>
+            </div>
+
+            <!-- Goal -->
+
+            <div class="goal-section">
+
+                <div class="goal-header">
+                    <label for="goalInput">هدف من</label>
+                    <span>تعداد دفعات موردنظر</span>
+                </div>
+
+                <div class="goal-input-wrapper">
+                    <input
+                        type="number"
+                        id="goalInput"
+                        value="1000"
+                        min="1"
+                        step="1"
+                        inputmode="numeric"
+                    >
+
+                    <span>مرتبه</span>
+                </div>
+
+                <div class="progress-info">
+                    <span>میزان پیشرفت</span>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="goal-details">
+                    <span id="completedText">0 مرتبه انجام شده</span>
+                    <span id="remainingText">1000 مرتبه باقی مانده</span>
+                </div>
+
+            </div>
+
+            <!-- Reset -->
+
+            <button id="restart">
+                شروع دوباره
+            </button>
+
+            <p class="keyboard-hint">
+                میانبرها: Enter یا + برای افزایش، − برای کاهش
+            </p>
+
+        </section>
+
+
+        <!-- Prayer Text Section -->
+
+        <section class="prayer-card">
+
+            <div class="prayer-header">
+                <div>
+                    <span class="eyebrow">متن نیایش</span>
+                    <h2>دعای من</h2>
+                    <p>می‌توانی متن دعا را ویرایش یا جایگزین کنی.</p>
+                </div>
+
+                <span class="prayer-icon">♡</span>
+            </div>
+
+            <textarea
+                id="prayerText"
+                spellcheck="false"
+                placeholder="متن دعای خود را اینجا بنویس..."
+            >بار خدایا درود فرست بر بانوی راست گفتار فاطمه پاکیزه، دوست دوستت و پیامبرت، و مادر دوستداران و برگزیدگانت، بانویی که اصل ساختی، برتری دادی و برگزیدی او را بر بانوان جهانیان، بارخدایا دادخواه باش برای او از آنان که ظلم کردند به او، و سبک شمردند حق او را، و خونخواه باش بار خدایا به خون فرزندانش، بار خدایا و همانطور که قرار دادی او را مادر امامان هدایت و همسر صاحب بیرق و گرامی در عالم بالا، پس درود فرست بر او و بر مادر او، درودی که گرامی داری به وسیله آن جمال محمد را، که درود فرستد خداوند بر او و خاندانش، و نورانی گردد به وسیله آن چشم‌های فرزندانش، و برسان به آنان از من در این ساعت برترین درود و سلام</textarea>
+
+            <div class="prayer-footer">
+                <span id="charCount">0 کاراکتر</span>
+                <span>متن قابل ویرایش است</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Modal -->
+
+    <div class="modal-overlay" id="modalOverlay">
+
+        <div class="modal">
+
+            <div class="modal-icon" id="modalIcon">✦</div>
+
+            <h2 id="modalTitle">آفرین!</h2>
+
+            <p id="modalMessage">
+                به هدف خودت رسیدی!
+            </p>
+
+            <button id="modalClose">
+                متوجه شدم
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <p>به امید برآورده شدن حاجات دل‌ها 🤍</p>
+    </footer>
+
+</body>
+</html>
