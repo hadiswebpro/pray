@@ -1,5 +1,10 @@
 # شمارنده دعا
 
+## Live Demo
+
+🌐 **[Open the live website](https://hadiswebpro.github.io/pray/)**
+
+
 A simple, responsive Persian prayer counter built with **HTML, CSS, and vanilla JavaScript**.
 
 ## Features
@@ -20,7 +25,9 @@ No build tools or dependencies are required.
 1. Clone or download this repository.
 2. Open `index.html` in a browser.
 
-For the best experience with the web app manifest and installation support, serve the project through a local development server or GitHub Pages (rather than opening the file directly).
+For the best experience with the web app manifest and installation support, open the [live website](https://hadiswebpro.github.io/pray/) over HTTPS, or serve the project through a local development server (rather than opening the file directly).
+
+To install the app on a supported browser, open the live website and use the browser menu's **Install app** or **Add to Home Screen** option.
 
 ## Project structure
 
